@@ -1,0 +1,5 @@
+{
+  "context": {"source": "合成例。荷重試験後の変形量と左奥の浮きが欠測。嵌合は未測定。"},
+  "06": {"direction": "Z", "load_N": 6, "required_N": 5, "cycles": 25, "required_cycles": 20, "cracked": true, "max_set_mm": 0.1},
+  "07": {"positions": ["左前", "右前", "右奥", "左奥"], "lift_mm": [0.3, 0.05, 0, null], "max_lift_mm": 0.1}
+}

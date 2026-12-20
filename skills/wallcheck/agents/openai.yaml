@@ -1,0 +1,3 @@
+interface:
+  display_name: "Wallcheck"
+  short_description: "STL・3MFの水平断面からノズル径未満の薄壁候補を検出"

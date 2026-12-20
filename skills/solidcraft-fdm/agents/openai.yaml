@@ -1,0 +1,3 @@
+interface:
+  display_name: "SolidCraft FDM"
+  short_description: "SolidCraftでの機構設計・薄壁検査・積層と実測の照合"

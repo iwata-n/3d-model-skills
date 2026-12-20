@@ -1,0 +1,15 @@
+{
+  "context": {"source":"計算手順のための合成例。実機・実測値・推奨値ではない。"},
+  "01": {"hardware":{"printer_model":"Synthetic","bed":"TestBed","loaded":{"1":{"id":"A","color":"#FFFFFF"}},"tools":{"0":{"materials":[1],"diameter":0.4}}}},
+  "02": {"layers":2,"min_area_mm2":0.05},
+  "03": {"max_span_mm":3,"no_bridge":[{"label":77,"layers":[1,2],"box":[1,0.5,9,1.5]}]},
+  "04": {"required_materials":[1],"require_tower":false},
+  "05": {"hole_mm":[4.15,4.18],"shaft_mm":[3.98,4],"hole_error_mm":0.01,"shaft_error_mm":0.01,"required_mm":[0.1,0.25],"round_coaxial":true},
+  "06": {"direction":"Z","load_N":6,"required_N":5,"cycles":25,"required_cycles":20,"cracked":false,"set_mm":0.05,"max_set_mm":0.1},
+  "07": {"positions":["左前","右前","右奥","左奥"],"lift_mm":[0.04,0.03,0,0.08],"max_lift_mm":0.1},
+  "08": [{"label":77,"layers":[1],"materials":[1],"min_fraction":0.95,"continuous":true}],
+  "09": [{"label":77,"xy":[5,1],"surface_z":0,"direction":"up","min_mm":0.4}],
+  "10": {"avoid":[{"layers":[1,1],"label":77,"box":[0.5,0.5,1.5,1.5]}]},
+  "11": {"layer_seconds":{"1":5,"2":2}},
+  "12": {"same_material":true,"comparable":true,"before":{"good":2,"tower_g":1,"ejected_g":3,"support_g":0,"brim_g":0,"rejects_g":0,"other_g":0,"quality_ok":true,"total_error_g":0.1,"seconds":100},"after":{"good":2,"tower_g":1,"ejected_g":2,"support_g":0,"brim_g":0,"rejects_g":0,"other_g":0,"quality_ok":true,"total_error_g":0.1,"seconds":95}}
+}
