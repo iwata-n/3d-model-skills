@@ -4,10 +4,11 @@ FDM部品の設計レビューと造形検査を支援する、日本語のエ�
 
 - [solidcraft-fdm](skills/solidcraft-fdm/SKILL.md) はSolidCraftでの設計・改修から、可動検査、Blender連携、操作式レビュー、Bambu Studioの積層・多色・廃材・実測の照合までを扱う。薄壁CLIも同梱。
 - [wallcheck](skills/wallcheck/SKILL.md) はSTL・3MFの水平断面から薄壁候補を探す。CADやスライサーを起動せず、位置と最小幅をJSON・HTMLに出力。
+- [fdm-lid-art-direction](skills/fdm-lid-art-direction/SKILL.md) は多色FDMケース天板（70 × 93 mm・5〜6色フラットPLAなど）の意匠設計とイメージ案作成を扱う。デザイン哲学・洗練された暗示・Style DNA固定・反クリップアート批評を経て実寸比較ボードを作り、承認後の厳密ベクター化・CAD工程へつなぐ（純Markdown手順のみ、Python依存なし）。
 
 ## 導入
 
-GitとPython 3.11以上を用意。以下はPowerShellで対象プロジェクトのルートから実行。`$name` は必要なスキル名に変更。取得先、仮想環境、導入先に未使用の名前を使う。依存関係とスクリプトを確認してから実行する。
+GitとPython 3.11以上を用意（`fdm-lid-art-direction` のみ導入する場合はPython依存の導入・テストは不要）。以下はPowerShellで対象プロジェクトのルートから実行。`$name` は必要なスキル名に変更。取得先、仮想環境、導入先に未使用の名前を使う。依存関係とスクリプトを確認してから実行する。
 
 ```powershell
 $name = 'solidcraft-fdm'
@@ -31,6 +32,7 @@ $py = '.venv-fdm/Scripts/python.exe'
 
 ## 使い方
 
+- `$fdm-lid-art-direction 16 mmダメカンケースの天板で、キャラ非描写のオマージュ案を6色フラットPLA前提で4案作成し、実寸比較ボードを提示。`
 - `$solidcraft-fdm 箱の蓋を改修。収納物を入れたまま開閉と抜き差しを確認し、維持する本体との差分、薄壁、操作式プレビューを提示。`
 - `$wallcheck 造形姿勢のSTL全品をノズル径0.4 mmで検査。最薄位置と未検査範囲を報告。`
 
