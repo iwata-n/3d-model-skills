@@ -5,6 +5,7 @@ FDM部品の設計レビューと造形検査を支援する、日本語のエ�
 - [solidcraft-fdm](skills/solidcraft-fdm/SKILL.md) はSolidCraftでの設計・改修から、可動検査、Blender連携、操作式レビュー、Bambu Studioの積層・多色・廃材・実測の照合までを扱う。薄壁CLIも同梱。
 - [wallcheck](skills/wallcheck/SKILL.md) はSTL・3MFの水平断面から薄壁候補を探す。CADやスライサーを起動せず、位置と最小幅をJSON・HTMLに出力。
 - [fdm-lid-art-direction](skills/fdm-lid-art-direction/SKILL.md) は多色FDMケース天板（70 × 93 mm・5〜6色フラットPLAなど）の意匠設計とイメージ案作成を扱う。デザイン哲学・洗練された暗示・Style DNA固定・反クリップアート批評を経て実寸比較ボードを作り、承認後の厳密ベクター化・CAD工程へつなぐ（純Markdown手順のみ、Python依存なし）。
+- [color-lithophane](skills/color-lithophane/SKILL.md) は画像からバックライト用カラーリトファンの色別パーツ入り3MFを生成する。透過色の予測、全層の隙間・重なり検査、G-codeからの色抜け確認、校正板と測色値からのパレット作成に対応。
 
 ## 導入
 
@@ -35,6 +36,7 @@ $py = '.venv-fdm/Scripts/python.exe'
 - `$fdm-lid-art-direction 16 mmダメカンケースの天板で、キャラ非描写のオマージュ案を6色フラットPLA前提で4案作成し、実寸比較ボードを提示。`
 - `$solidcraft-fdm 箱の蓋を改修。収納物を入れたまま開閉と抜き差しを確認し、維持する本体との差分、薄壁、操作式プレビューを提示。`
 - `$wallcheck 造形姿勢のSTL全品をノズル径0.4 mmで検査。最薄位置と未検査範囲を報告。`
+- `$color-lithophane この風景写真を幅144 mm、P3C・5色でモデル化。予測画像と検査結果を提示。`
 
 新規案ではイメージ図の承認後にモデリング。全品のCAD・薄壁検査を経て、操作式プレビューで原本の版を承認後に造形用3MFを準備。寸法照会、既存ファイルの検査、実測の集計はその段階から始める。
 
@@ -67,7 +69,7 @@ $LASTEXITCODE
 
 ## 対応環境と限界
 
-- CLI検証環境はWindows、Python 3.11。ほかのOS・Python版は未検証。依存は [wallcheck](skills/wallcheck/requirements.txt) がNumPyとShapely、[solidcraft-fdm](skills/solidcraft-fdm/requirements.txt) はさらにPillow。初層PNGに日本語を表示する場合は環境変数 `FDM_FONT` に利用可能なフォントファイルを指定。
+- CLI検証環境はWindows、Python 3.11。ほかのOS・Python版は未検証。依存は [wallcheck](skills/wallcheck/requirements.txt) がNumPyとShapely、[solidcraft-fdm](skills/solidcraft-fdm/requirements.txt) はさらにPillow、[color-lithophane](skills/color-lithophane/requirements.txt) はNumPy・Pillow・manifold3d。color-lithophaneの検証環境はLinux、Python 3.13、Bambu Studio 02.09.02.65。同梱パレットは未校正で、実機造形は未確認。初層PNGに日本語を表示する場合は環境変数 `FDM_FONT` に利用可能なフォントファイルを指定。
 - [設計・差分・可動](skills/solidcraft-fdm/references/design.md) にはSolidCraft本体と専用MCPが必要。[Blender連携と操作式プレビュー](skills/solidcraft-fdm/references/preview.md) は利用する工程に応じてBlenderや3Dビューアーを用意。製品本体・MCPサーバー・フォントは含まない。
 - [造形用3MFと積層](skills/solidcraft-fdm/references/printing.md) の作成・確認にはBambu Studioが必要。[fdm-audit 01〜12](skills/solidcraft-fdm/references/audit.md) の経路解析は `02.09.02.65` の注釈付き出力、同径、層順、通常パーツを対象とする。版不明・未対応・欠測を合格扱いしない。
 - CLIはローカル解析専用。外部サービスへのモデル登録、プリンター通信、造形操作は行わない。信頼できる入力を使い、検査結果を共有する前にファイル名・注釈・条件欄を確認。CAD、経路推定、見積もり、実物測定は別々に記録。合成テストだけでは実機の嵌合・強度・成形品質は確認できない。
