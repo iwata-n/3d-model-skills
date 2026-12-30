@@ -1,0 +1,3 @@
+interface:
+  display_name: "カラーリトファン"
+  short_description: "画像からCMYW/CMYKWの積層3MFを生成し、透過色と押出経路を検証"
